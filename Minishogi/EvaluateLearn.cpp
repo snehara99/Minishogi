@@ -530,16 +530,16 @@ namespace EvaluateLearn {
 							}
 							else {
 								// 排除mini-opening上的evaluate
-								for (int i = kifu.size() - 1; i >= 0 && kifu[i].first != MOVE_NONE; i--)
+								for (size_t i = kifu.size(); i-- > 0 && kifu[i].first != MOVE_NONE;)
 									kifu[i].second = VALUE_NONE;
 							}
 							pos.DoMove(kifu.back().first);
 						}
-						for (int i = kifu.size() - 1; i >= 0; i--) {
+						for (size_t i = kifu.size(); i-- > 0;) {
 							if (kifu[i].second != VALUE_NONE)
 								break;
 							if (kifu[i].first != MOVE_NONE)
-								for (int j = kifu.size() - 1; j >= i; j--)
+								while (kifu.size() > i)
 									kifu.pop_back();	
 						}
 						kifu.push_back(make_pair(MOVE_NONE, VALUE_NONE));

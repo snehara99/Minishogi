@@ -59,8 +59,9 @@ bool Minishogi::InitializeByBoard(string str) {
 
 	for (int i = 0; i < 5; i++) {
 		getline(ss, token);
-		for (int j = 0, find; j < 5; j++, ++sq) {
-			if ((find = NONCOLOR_PIECE_WORD.find(token.substr(j * 4, 4))) != string::npos) {
+		for (int j = 0; j < 5; j++, ++sq) {
+			const size_t find = NONCOLOR_PIECE_WORD.find(token.substr(j * 4, 4));
+			if (find != string::npos) {
 				if (find == 0)
 					continue;
 				Piece pc = Piece(find / 4);
@@ -197,7 +198,7 @@ bool Minishogi::CheckLegal() const {
 		// 檢查盤面上的棋子在範圍內
 		if (board[sq] < 0 || PIECE_NB <= board[sq] || (board[sq] != 0 && PIECE_SCORE[board[sq]] == 0)) {
 			cout << IO_LOCK << (*this) << IO_UNLOCK << endl;
-			sync_cout << "Error :　board[" << sq << "] is " << board[sq] << sync_endl;
+			sync_cout << "Error : board[" << sq << "] is " << board[sq] << sync_endl;
 			return false;
 		}
 		else if (board[sq] > 0) {
@@ -209,7 +210,7 @@ bool Minishogi::CheckLegal() const {
 		// 檢查手牌上的數量在範圍內
 		if (board[sq] < 0 || 3 <= board[sq]) {
 			cout << IO_LOCK << (*this) << IO_UNLOCK << endl;
-			sync_cout << "Error :　board[" << sq << "] is " << board[sq] << sync_endl;
+			sync_cout << "Error : board[" << sq << "] is " << board[sq] << sync_endl;
 			return false;
 		}
 		else {
@@ -220,7 +221,7 @@ bool Minishogi::CheckLegal() const {
 	// 檢查盤面+手牌的數量
 	if (pieceCount != BONA_PIECE_INDEX_NB) {
 		cout << IO_LOCK << (*this) << IO_UNLOCK << endl;
-		sync_cout << "Error :　Piece Count is " << pieceCount << sync_endl;
+		sync_cout << "Error : Piece Count is " << pieceCount << sync_endl;
 		return false;
 	}
 
