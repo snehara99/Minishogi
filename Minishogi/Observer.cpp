@@ -153,11 +153,6 @@ namespace Observer {
 		os << " Search depths           : " << setw(10) << Options["Depth"] << "\n";
 		os << " Search nums             : " << setw(10) << game_data[searchNum] << "\n";
 		PrintData(os, game_data);
-		os << "Aspiration failed rate : ";
-		for (int i = 0; i < 6; i++)
-			 os << (int)ceil((float)Observer::aspFail[i] * 100 / Observer::aspTime[i]) << "% ";
-		os << "\n";
-
 		os << endl;
 	}
 
