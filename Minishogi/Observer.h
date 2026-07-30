@@ -69,8 +69,9 @@ namespace Observer {
 	extern std::vector<uint32_t> kifuHash1;
 	extern std::vector<uint32_t> kifuHash2;
 
-	//extern int aspFail[6];
-	//extern int aspTime[6];
+	constexpr int aspirationBucketCount = 6;
+	extern int aspFail[aspirationBucketCount];
+	extern int aspTime[aspirationBucketCount];
 
 	inline std::tm localtime_xp(std::time_t timer) {
 		std::tm bt{};
