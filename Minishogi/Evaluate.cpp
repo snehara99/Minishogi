@@ -58,19 +58,19 @@ namespace Evaluate {
 		for (Square k1 = SQUARE_ZERO; k1 < BOARD_NB; ++k1)
 			for (Square k2 = SQUARE_ZERO; k2 < BOARD_NB; ++k2)
 				for (int i = 0; i < 2; i++)
-					kk[k1][k2][i] = static_cast<int32_t>((float)kk[k1][k2][i] * ratio + (float)e.kk[k1][k2][i] * ratio2);
+					kk[k1][k2][i] = (float)kk[k1][k2][i] * ratio + (float)e.kk[k1][k2][i] * ratio2;
 
 		for (Square k1 = SQUARE_ZERO; k1 < BOARD_NB; ++k1)
 			for (Square k2 = SQUARE_ZERO; k2 < BOARD_NB; ++k2)
 				for (BonaPiece p = BONA_PIECE_ZERO; p < BONA_PIECE_NB; ++p)
 					for (int i = 0; i < 2; i++)
-						kkp[k1][k2][p][i] = static_cast<int32_t>((float)kkp[k1][k2][p][i] * ratio + (float)e.kkp[k1][k2][p][i] * ratio2);
+						kkp[k1][k2][p][i] = (float)kkp[k1][k2][p][i] * ratio + (float)e.kkp[k1][k2][p][i] * ratio2;
 
 		for (Square k = SQUARE_ZERO; k < BOARD_NB; ++k)
 			for (BonaPiece p1 = BONA_PIECE_ZERO; p1 < BONA_PIECE_NB; ++p1)
 				for (BonaPiece p2 = BONA_PIECE_ZERO; p2 < BONA_PIECE_NB; ++p2)
 					for (int i = 0; i < 2; i++)
-						kpp[k][p1][p2][i] = static_cast<int16_t>((float)kpp[k][p1][p2][i] * ratio + (float)e.kpp[k][p1][p2][i] * ratio2);
+						kpp[k][p1][p2][i] = (float)kpp[k][p1][p2][i] * ratio + (float)e.kpp[k][p1][p2][i] * ratio2;
 	}
 
 	Value EvalSum::Sum(const Turn c) const {
