@@ -278,6 +278,7 @@ inline Value Minishogi::GetSennichiteValue() const {
 	case NO_SENNICHITE:
 		return VALUE_NONE;
 	}
+	return VALUE_NONE;
 }
 
 /* Private Set Function */

@@ -76,7 +76,7 @@ struct TimeTestThread : public Thread {
 					}
 					else {
 						// 排除mini-opening上的evaluate
-						for (int i = kifu.size() - 1; i >= 0 && kifu[i].first != MOVE_NONE; i--)
+						for (size_t i = kifu.size(); i-- > 0 && kifu[i].first != MOVE_NONE;)
 							kifu[i].second = VALUE_NONE;
 					}
 					pos.DoMove(kifu.back().first);
@@ -286,7 +286,7 @@ void USI::make_opening(istringstream& ss_cmd) {
 		else if (token == "hash_size")     ss_cmd >> hash_size;
 	}
 
-	int start = 0, len = 0;
+	streamoff start = 0, len = 0;
 	string line;
 	float f;
 	char c;
@@ -337,10 +337,10 @@ void USI::make_opening(istringstream& ss_cmd) {
 				if (++ply >= nextSamplePly && abs(f) < 50 && f != 0) {
 					if (!ofile.is_open()) ofile.open(dst_dir + src_name + "_UEC9+-" + to_string(openingCnt / game_per_file + 1) + "_opening.pgn");;
 					bool skipFlag = false;
-					len = (int)ifile.tellg() - start;
+					len = ifile.tellg() - start;
 					ifile.seekg(start);
 					ifile >> noskipws;
-					for (int i = 0; i < len; i++) {
+					for (streamoff i = 0; i < len; i++) {
 						ifile >> c;
 						if (c == '{') skipFlag = true;
 						if (!skipFlag) ofile << c;
