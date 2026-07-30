@@ -70,8 +70,7 @@ void Thread::IDAS(RootMove &rm, int depth) {
 #endif
 		
 		for (int retryCnt = 0; !IsStop(); retryCnt++) {
-			if (retryCnt < Observer::aspirationBucketCount)
-				Observer::aspTime[retryCnt]++;
+			//Observer::aspTime[retryCnt]++;
 			value = NegaScout(true, pos, ss, rm.rootKey, alpha, beta, rootDepth, isResearch);
 			
 #if 1
@@ -107,8 +106,7 @@ void Thread::IDAS(RootMove &rm, int depth) {
 				break;
 			delta = delta * 2;
 			isResearch = true;
-			if (retryCnt < Observer::aspirationBucketCount)
-				Observer::aspFail[retryCnt]++;
+			//Observer::aspFail[retryCnt]++;
 		}
 		if (IsStop()) {
 			//sync_cout << "readyok" << sync_endl;

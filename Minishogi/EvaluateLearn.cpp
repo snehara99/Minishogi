@@ -18,7 +18,7 @@
 #include "usi.h"
 using namespace std;
 using namespace Evaluate;
-namespace fs = std::filesystem;
+namespace fs = std::experimental::filesystem;
 
 Move algebraic2move(string str, Minishogi &pos) {
 	Piece srcPiece = NO_PIECE;
